@@ -25,12 +25,12 @@
         <div class="login-card">
           <div class="login-icon">🔐</div><h2>Welcome back!</h2><p class="muted">Choose how you want to enter the game.</p>
           <div class="role-switch"><button class="role-option active" data-role="kid">🧒 Kid</button><button class="role-option" data-role="parent">👨‍👩‍👧 Parent</button></div>
-          <label id="child-label" class="field-label hidden" for="child-select">Who is playing?</label>
-          <select id="child-select" class="field hidden"></select>
+          <label id="child-label" class="field-label" for="child-select">Who is playing?</label>
+          <select id="child-select" class="field"></select>
           <label class="field-label" for="access-pin">Access PIN</label><input id="access-pin" class="field" type="password" inputmode="numeric" maxlength="12" placeholder="Enter your PIN">
           <button id="login-btn" class="button button-primary full">Let’s play <span>→</span></button>
           <p id="login-error" class="error-text" aria-live="polite"></p>
-          <p class="tiny-note">Your family’s game is private to people with the family access PINs.</p>
+          <p class="tiny-note">Each child uses their own PIN. Parents use the family Parent PIN.</p>
         </div>
       </section>
 
@@ -47,8 +47,15 @@
         </div>
 
         <div id="parent-dashboard" class="hidden">
-          <div class="parent-toolbar"><div><div class="eyebrow">FAMILY CONTROL CENTER</div><h2>Little savers, big dreams 💜</h2></div><button id="add-child-btn" class="button button-primary">＋ Add a child</button></div>
+          <div class="parent-toolbar"><div><div class="eyebrow">FAMILY CONTROL CENTER</div><h2>Little savers, big dreams 💜</h2></div><button id="show-child-form-btn" class="button button-primary">＋ Add / manage kids</button></div>
           <div id="parent-children" class="parent-children"></div>
+          <section class="panel" id="child-profile-panel">
+            <div class="section-heading"><div><div class="eyebrow">FAMILY PROFILES</div><h2>Manage kids’ profiles 👨‍👩‍👧‍👦</h2><p class="muted">Add a child or remove a profile that is no longer needed.</p></div></div>
+            <div class="manage-grid"><div><label class="field-label" for="new-child-name">Child’s name</label><input id="new-child-name" class="field" placeholder="e.g. Sam" maxlength="40"></div><div><label class="field-label" for="new-child-age">Age (optional)</label><input id="new-child-age" class="field" type="number" min="3" max="18" placeholder="Age"></div></div>
+            <div class="button-row"><button id="add-child-btn" class="button button-primary">＋ Create child profile</button></div>
+            <p id="profile-message" class="muted small" aria-live="polite"></p>
+            <p class="muted small">Removing a profile also removes its virtual balances, goals and activity history. This cannot be undone.</p>
+          </section>
           <section class="panel"><div class="section-heading"><div><div class="eyebrow">VIRTUAL MONEY</div><h2>Manage a balance</h2></div></div>
             <div class="manage-grid"><div><label class="field-label" for="manage-child">Child</label><select id="manage-child" class="field"></select></div><div><label class="field-label" for="manage-bucket">Bucket</label><select id="manage-bucket" class="field"><option value="spending">Spending</option><option value="savings">Savings</option></select></div><div><label class="field-label" for="manage-amount">Amount</label><input id="manage-amount" class="field" type="number" min="0.01" step="0.01" placeholder="0.00"></div><div><label class="field-label" for="manage-note">Reason (optional)</label><input id="manage-note" class="field" placeholder="Allowance, chore, treat…"></div></div>
             <div class="button-row"><button id="add-money-btn" class="button button-primary">＋ Add virtual money</button><button id="remove-money-btn" class="button button-danger">− Remove virtual money</button></div><p id="manage-message" class="muted small"></p>
@@ -58,7 +65,10 @@
             <div class="button-row"><button id="save-allowance-btn" class="button button-primary">Save allowance</button><button id="clear-allowance-btn" class="button button-quiet">Turn off schedule</button></div><p id="allowance-message" class="muted small"></p>
           </section>
           <section class="panel"><div class="section-heading"><div><div class="eyebrow">DREAM BIG</div><h2>Create a savings goal 🎯</h2><p class="muted">Give a child something fun to save toward.</p></div></div><div class="manage-grid"><div><label class="field-label" for="goal-child">Child</label><select id="goal-child" class="field"></select></div><div><label class="field-label" for="goal-name">Goal name</label><input id="goal-name" class="field" placeholder="New bicycle"></div><div><label class="field-label" for="goal-target">Target amount</label><input id="goal-target" class="field" type="number" min="0.01" step="0.01" placeholder="100"></div></div><div class="button-row"><button id="add-goal-btn" class="button button-primary">＋ Add savings goal</button></div><p id="goal-message" class="muted small"></p></section>
-          <section class="panel"><div class="section-heading"><div><div class="eyebrow">FAMILY SETTINGS</div><h2>Game settings ⚙️</h2></div></div><div class="manage-grid"><div><label class="field-label" for="currency-select">Display currency</label><select id="currency-select" class="field"><option value="USD">USD — US Dollar</option><option value="INR">INR — Indian Rupee</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — British Pound</option><option value="CAD">CAD — Canadian Dollar</option><option value="AUD">AUD — Australian Dollar</option><option value="JPY">JPY — Japanese Yen</option></select></div><div><label class="field-label" for="new-child-name">New child’s name</label><input id="new-child-name" class="field" placeholder="e.g. Sam"></div><div><label class="field-label" for="new-child-age">Age (optional)</label><input id="new-child-age" class="field" type="number" min="3" max="18" placeholder="Age"></div></div><p class="muted small">Currency is a display setting for the family game. Changing it does not convert balances.</p></section>
+          <section class="panel"><div class="section-heading"><div><div class="eyebrow">KIDS &amp; FAMILY SETTINGS</div><h2>Kids settings ⚙️</h2><p class="muted">Set or reset a separate login PIN for each child.</p></div></div>
+            <div class="manage-grid"><div><label class="field-label" for="currency-select">Display currency</label><select id="currency-select" class="field"><option value="USD">USD — US Dollar</option><option value="INR">INR — Indian Rupee</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — British Pound</option><option value="CAD">CAD — Canadian Dollar</option><option value="AUD">AUD — Australian Dollar</option><option value="JPY">JPY — Japanese Yen</option></select></div><div><label class="field-label" for="pin-child">Child profile</label><select id="pin-child" class="field"></select></div><div><label class="field-label" for="new-kid-pin">Child login PIN</label><input id="new-kid-pin" class="field" type="password" inputmode="numeric" maxlength="8" placeholder="4–8 digits"></div></div>
+            <div class="button-row"><button id="save-kid-pin-btn" class="button button-primary">Set / reset child PIN</button></div><p id="kid-pin-message" class="muted small" aria-live="polite"></p>
+            <p class="muted small">Currency is a display setting; it does not convert balances. Child PINs are stored as salted hashes, not plain text.</p></section>
         </div>
       </section>
       <footer><span>💜 Money Quest</span><span>Practice today. Dream big tomorrow.</span></footer>

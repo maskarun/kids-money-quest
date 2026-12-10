@@ -4,7 +4,7 @@ A playful, pretend-money savings game. It does **not** connect to banks, payment
 
 ## What is included
 
-- Parent and Kid views with separate PINs
+- Parent access plus a separate 4–8 digit PIN for every child
 - Multiple child profiles
 - Spending and Savings buckets for each child
 - Parent can add or remove pretend money
@@ -17,7 +17,7 @@ A playful, pretend-money savings game. It does **not** connect to banks, payment
 
 ## Important behavior
 
-This starter is configured for **one family** with a shared Parent PIN and a shared Kid PIN. It is suitable for a family learning game, not sensitive information or real financial accounts. Anyone who knows the Kid PIN can open any child's profile. Do not reuse banking, email, or device passwords. The Worker uses a simple PIN check and permissive CORS for a low-stakes game; it is not an authentication system for a production financial product.
+This starter is configured for **one family** with one Parent PIN and an individual PIN for each child. It is suitable for a family learning game, not sensitive information or real financial accounts. Child PINs are a simple family access control, not production-grade authentication. Do not reuse banking, email, or device passwords.
 
 Automatic allowances are applied the next time a parent or kid opens/syncs the game after the due date. The Worker catches up missed weekly/monthly deposits when it next runs. If the game is not opened on the due date, the balance is updated on the next visit.
 
@@ -34,11 +34,10 @@ Automatic allowances are applied the next time a parent or kid opens/syncs the g
    ```
 
 5. In this folder, edit `worker/wrangler.toml` and replace `REPLACE_WITH_YOUR_KV_NAMESPACE_ID` with the namespace ID.
-6. From the `worker` folder, add two PIN secrets (choose your own numbers):
+6. From the `worker` folder, add the Parent PIN secret (choose your own number):
 
    ```bash
    wrangler secret put PARENT_PIN
-   wrangler secret put KID_PIN
    ```
 
 7. Deploy the Worker:
@@ -62,13 +61,13 @@ Automatic allowances are applied the next time a parent or kid opens/syncs the g
 3. In the repository, open **Settings → Pages**.
 4. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
 5. Wait for the Pages URL to appear. Open it on the parent's and kids' devices.
-6. Use the Parent PIN for parent access and Kid PIN for kid access.
+6. Use the Parent PIN for parent access. Set each child’s PIN in Parent dashboard → Kids Settings before that child signs in.
 
 Keep the Worker PINs out of GitHub. Never commit real family secrets or private data. The app's game balances live in Cloudflare KV, not in the GitHub repository.
 
 ## 4. First login
 
-The first successful login initializes a sample profile called **First Kid**, with a small pretend welcome balance and a sample savings goal. Sign in as Parent, then use **Add a child** to create the actual child profiles. You can then use **Manage a balance** and **Allowance schedule**.
+The first successful login initializes a sample profile called **First Kid**, with a small pretend welcome balance and a sample savings goal. Sign in as Parent, then use **Add / manage kids** near the top of the dashboard. Enter a child’s name (and optional age) in the **Manage kids’ profiles** section and choose **Create child profile**. Each child card has a **Delete profile** button. Deleting a profile permanently removes that child’s virtual balances, goals, allowance schedule and activity history; at least one child profile must remain. You can then use **Manage a balance** and **Allowance schedule**.
 
 ## JSON data shape
 
@@ -76,7 +75,7 @@ The shared KV value is one JSON object similar to:
 
 ```json
 {
-  "version": 1,
+  "version": 2,
   "currency": "USD",
   "children": [
     {
@@ -102,7 +101,15 @@ The shared KV value is one JSON object similar to:
 ## Current starter limitations
 
 - One family per Worker deployment.
-- One shared Kid PIN (not a unique PIN per child).
+- Child PINs are basic convenience-level access controls; do not use this for real financial or sensitive data.
 - The currency selector changes the display currency only; it does not convert amounts.
 - Allowance catch-up happens on the next app sync, not at an exact scheduled minute.
 - For stronger privacy, unique child logins, multiple families, editable goals, or a production launch, add proper authentication and per-family access rules before sharing broadly.
+
+## Individual child PINs (updated)
+
+Each child now has a separate 4–8 digit PIN. Sign in as **Parent** using `PARENT_PIN`, open **Kids Settings**, choose a child, enter their PIN, and select **Set / reset child PIN**. The child then selects their name on the login screen and enters that PIN. A child session receives only that child's profile and can only transfer that child's spending balance into savings. The parent PIN remains the family administrator PIN.
+
+The Worker stores a random per-child salt and SHA-256 PIN hash; it does not store the child's PIN in plain text. `/api/profiles` exposes only profile IDs and names so the login picker can be populated before authentication. Existing child profiles need a PIN set once by the parent after deploying this Worker update.
+
+**Deploy note:** redeploy the updated `worker/worker.js` as well as publishing the updated `site` files. The child PIN feature requires both updates; keeping the old Worker will not support per-child PINs.
