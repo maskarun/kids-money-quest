@@ -1,5 +1,5 @@
 /* Money Quest — front end. Set API_BASE to your deployed Cloudflare Worker URL. */
-const API_BASE = 'https://YOUR-WORKER.workers.dev';
+const API_BASE = 'https://money-quest-api.maskarun.workers.dev';
 const $ = (id) => document.getElementById(id);
 let role = 'kid', pin = '', state = null, selectedChildId = null;
 const currencySymbols = {USD:'$',INR:'₹',EUR:'€',GBP:'£',CAD:'CA$',AUD:'A$',JPY:'¥'};
