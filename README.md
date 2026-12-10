@@ -67,7 +67,7 @@ Keep the Worker PINs out of GitHub. Never commit real family secrets or private 
 
 ## 4. First login
 
-The first successful login initializes a sample profile called **First Kid**, with a small pretend welcome balance and a sample savings goal. Sign in as Parent, then use **Add / manage kids** near the top of the dashboard. Enter a child’s name (and optional age) in the **Manage kids’ profiles** section and choose **Create child profile**. Each child card has a **Delete profile** button. Deleting a profile permanently removes that child’s virtual balances, goals, allowance schedule and activity history; at least one child profile must remain. You can then use **Manage a balance** and **Allowance schedule**.
+The first successful login initializes a sample profile called **First Kid**, with a small pretend welcome balance and a sample savings goal. Sign in as Parent, then use **Add / manage kids** near the top of the dashboard. Enter a child’s name (and optional age) in the **Manage kids’ profiles** section and choose **Create child profile**. The **Existing child profiles** list has a **Delete profile** button for every child. Deleting a profile permanently removes that child’s virtual balances, PIN, goals, allowance schedule and activity history. You may delete the final profile too; the parent can create a new profile afterward.
 
 ## JSON data shape
 
@@ -113,3 +113,10 @@ Each child now has a separate 4–8 digit PIN. Sign in as **Parent** using `PARE
 The Worker stores a random per-child salt and SHA-256 PIN hash; it does not store the child's PIN in plain text. `/api/profiles` exposes only profile IDs and names so the login picker can be populated before authentication. Existing child profiles need a PIN set once by the parent after deploying this Worker update.
 
 **Deploy note:** redeploy the updated `worker/worker.js` as well as publishing the updated `site` files. The child PIN feature requires both updates; keeping the old Worker will not support per-child PINs.
+
+
+## Latest UI fix: child profile management
+
+The current version lists every child under **Parent → Manage kids’ profiles → Existing child profiles**, with a visible **Delete profile** button for each profile. The Kids Settings child selector is populated from the family state and the profile list endpoint, with clear empty/loading states. You can delete the final profile too; the parent dashboard remains available so you can create a new profile.
+
+Because this release also permits an empty child list, redeploy the updated Cloudflare Worker code from `worker/worker.js` as well as replacing the GitHub Pages `site` files. For an existing deployment, do not overwrite your current `wrangler.toml`: keep its Worker name and `GAME_DATA` KV namespace ID, and keep the existing `PARENT_PIN` secret. The HTML references versioned `app.js` and `styles.css` URLs to avoid stale browser caches.

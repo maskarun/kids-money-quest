@@ -6,3 +6,15 @@
 .button-small { padding: 8px 12px; font-size: .82rem; }
 .button:disabled { opacity: .45; cursor: not-allowed; }
 #child-profile-panel { scroll-margin-top: 24px; }
+
+/* Clearer child profile management and PIN selector */
+.profile-list-heading{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+.profile-list-heading h3{font:800 15px Nunito;margin:0}
+.profile-list{display:grid;gap:9px;margin-top:11px}
+.profile-list-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:#fcfbff}
+.profile-list-person{display:flex;align-items:center;gap:11px;min-width:0}
+.profile-list-person strong{display:block;font:800 14px Nunito}
+.profile-list-person small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+#pin-child{min-height:44px;cursor:pointer}
+#pin-child-status{margin:7px 0 0;line-height:1.4}
+@media(max-width:520px){.profile-list-item{align-items:flex-start;flex-direction:column}.profile-list-item .button{width:100%}}
