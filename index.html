@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#635bdb">
+  <title>Money Quest — My Savings Game</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">✦</span><span>Money Quest</span></a>
+      <div class="top-actions"><span id="sync-status" class="sync-status">Not connected</span><button id="logout-btn" class="button button-quiet hidden">Sign out</button></div>
+    </header>
+
+    <main>
+      <section id="login-view" class="login-layout">
+        <div class="hero-copy">
+          <div class="eyebrow">A LITTLE GAME FOR BIG GOALS</div>
+          <h1>Make your money<br><span>go on an adventure.</span></h1>
+          <p>Earn pretend money, make smart choices, and watch your savings grow. No real money involved — just fun learning.</p>
+          <div class="hero-stats"><div><b>🎯</b><span>Set a goal</span></div><div><b>⭐</b><span>Earn stars</span></div><div><b>🌱</b><span>Build a habit</span></div></div>
+        </div>
+        <div class="login-card">
+          <div class="login-icon">🔐</div><h2>Welcome back!</h2><p class="muted">Choose how you want to enter the game.</p>
+          <div class="role-switch"><button class="role-option active" data-role="kid">🧒 Kid</button><button class="role-option" data-role="parent">👨‍👩‍👧 Parent</button></div>
+          <label id="child-label" class="field-label hidden" for="child-select">Who is playing?</label>
+          <select id="child-select" class="field hidden"></select>
+          <label class="field-label" for="access-pin">Access PIN</label><input id="access-pin" class="field" type="password" inputmode="numeric" maxlength="12" placeholder="Enter your PIN">
+          <button id="login-btn" class="button button-primary full">Let’s play <span>→</span></button>
+          <p id="login-error" class="error-text" aria-live="polite"></p>
+          <p class="tiny-note">Your family’s game is private to people with the family access PINs.</p>
+        </div>
+      </section>
+
+      <section id="game-view" class="hidden">
+        <div class="welcome-row"><div><div class="eyebrow" id="welcome-eyebrow">YOUR MONEY ADVENTURE</div><h1 id="welcome-title">Hey there! 👋</h1><p id="welcome-subtitle" class="muted">Every little step gets you closer.</p></div><div class="level-pill">⭐ <span id="star-count">0</span> stars</div></div>
+        <div id="kid-dashboard" class="hidden">
+          <div class="balance-grid">
+            <article class="balance-card spending-card"><div class="card-top"><span class="bucket-icon">🛍️</span><span class="bucket-tag">USE IT</span></div><div class="bucket-name">Spending</div><div class="balance-amount" id="kid-spending">—</div><p>For things you want to enjoy now.</p></article>
+            <article class="balance-card savings-card"><div class="card-top"><span class="bucket-icon">🐷</span><span class="bucket-tag">SAVE IT</span></div><div class="bucket-name">Savings</div><div class="balance-amount" id="kid-savings">—</div><p>For something special in the future.</p></article>
+          </div>
+          <section class="panel"><div class="section-heading"><div><div class="eyebrow">YOUR NEXT ADVENTURE</div><h2>Savings goals 🎯</h2></div></div><div id="kid-goals" class="goal-list"></div></section>
+          <section class="panel transfer-panel"><div><div class="eyebrow">A SMART MONEY MOVE</div><h2>Move money into savings</h2><p class="muted">Choose how much of your spending money you want to save.</p></div><div class="transfer-controls"><input id="transfer-amount" class="field" type="number" min="0.01" step="0.01" placeholder="Amount"><select id="transfer-goal" class="field" aria-label="Savings goal"><option value="">General savings</option></select><button id="transfer-btn" class="button button-primary">Save it 🐷</button></div><p id="transfer-message" class="muted small"></p></section>
+          <section class="panel"><div class="section-heading"><div><div class="eyebrow">YOUR MONEY STORY</div><h2>Recent activity</h2></div></div><div id="kid-transactions" class="activity-list"></div></section>
+        </div>
+
+        <div id="parent-dashboard" class="hidden">
+          <div class="parent-toolbar"><div><div class="eyebrow">FAMILY CONTROL CENTER</div><h2>Little savers, big dreams 💜</h2></div><button id="add-child-btn" class="button button-primary">＋ Add a child</button></div>
+          <div id="parent-children" class="parent-children"></div>
+          <section class="panel"><div class="section-heading"><div><div class="eyebrow">VIRTUAL MONEY</div><h2>Manage a balance</h2></div></div>
+            <div class="manage-grid"><div><label class="field-label" for="manage-child">Child</label><select id="manage-child" class="field"></select></div><div><label class="field-label" for="manage-bucket">Bucket</label><select id="manage-bucket" class="field"><option value="spending">Spending</option><option value="savings">Savings</option></select></div><div><label class="field-label" for="manage-amount">Amount</label><input id="manage-amount" class="field" type="number" min="0.01" step="0.01" placeholder="0.00"></div><div><label class="field-label" for="manage-note">Reason (optional)</label><input id="manage-note" class="field" placeholder="Allowance, chore, treat…"></div></div>
+            <div class="button-row"><button id="add-money-btn" class="button button-primary">＋ Add virtual money</button><button id="remove-money-btn" class="button button-danger">− Remove virtual money</button></div><p id="manage-message" class="muted small"></p>
+          </section>
+          <section class="panel"><div class="section-heading"><div><div class="eyebrow">AUTOMATIC REWARDS</div><h2>Allowance schedule 🔁</h2><p class="muted">Set a pretend allowance. It is added automatically when the game syncs after its due date.</p></div></div>
+            <div class="manage-grid allowance-grid"><div><label class="field-label" for="allowance-child">Child</label><select id="allowance-child" class="field"></select></div><div><label class="field-label" for="allowance-amount">Amount</label><input id="allowance-amount" class="field" type="number" min="0.01" step="0.01" placeholder="0.00"></div><div><label class="field-label" for="allowance-frequency">How often?</label><select id="allowance-frequency" class="field"><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></div><div><label class="field-label" for="allowance-bucket">Add to</label><select id="allowance-bucket" class="field"><option value="spending">Spending</option><option value="savings">Savings</option></select></div></div>
+            <div class="button-row"><button id="save-allowance-btn" class="button button-primary">Save allowance</button><button id="clear-allowance-btn" class="button button-quiet">Turn off schedule</button></div><p id="allowance-message" class="muted small"></p>
+          </section>
+          <section class="panel"><div class="section-heading"><div><div class="eyebrow">DREAM BIG</div><h2>Create a savings goal 🎯</h2><p class="muted">Give a child something fun to save toward.</p></div></div><div class="manage-grid"><div><label class="field-label" for="goal-child">Child</label><select id="goal-child" class="field"></select></div><div><label class="field-label" for="goal-name">Goal name</label><input id="goal-name" class="field" placeholder="New bicycle"></div><div><label class="field-label" for="goal-target">Target amount</label><input id="goal-target" class="field" type="number" min="0.01" step="0.01" placeholder="100"></div></div><div class="button-row"><button id="add-goal-btn" class="button button-primary">＋ Add savings goal</button></div><p id="goal-message" class="muted small"></p></section>
+          <section class="panel"><div class="section-heading"><div><div class="eyebrow">FAMILY SETTINGS</div><h2>Game settings ⚙️</h2></div></div><div class="manage-grid"><div><label class="field-label" for="currency-select">Display currency</label><select id="currency-select" class="field"><option value="USD">USD — US Dollar</option><option value="INR">INR — Indian Rupee</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — British Pound</option><option value="CAD">CAD — Canadian Dollar</option><option value="AUD">AUD — Australian Dollar</option><option value="JPY">JPY — Japanese Yen</option></select></div><div><label class="field-label" for="new-child-name">New child’s name</label><input id="new-child-name" class="field" placeholder="e.g. Sam"></div><div><label class="field-label" for="new-child-age">Age (optional)</label><input id="new-child-age" class="field" type="number" min="3" max="18" placeholder="Age"></div></div><p class="muted small">Currency is a display setting for the family game. Changing it does not convert balances.</p></section>
+        </div>
+      </section>
+      <footer><span>💜 Money Quest</span><span>Practice today. Dream big tomorrow.</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
